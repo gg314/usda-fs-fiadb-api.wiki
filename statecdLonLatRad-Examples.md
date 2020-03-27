@@ -1,7 +1,7 @@
-## Web example
+### Web example
 [All state codes within 600mi of Minneapolis, MN](https://apps.fs.usda.gov/Evalidator/rest/Evalidator/statecdLonLatRad?lon=-93&lat=45&rad=600&schemaName=FS_FIA_SPATIAL) (_Note:_ the FIADB table returns some codes as strings and others as numbers.)
 
-## Python example
+### Python example
 ```python
 from fiadb import FIADB
 
