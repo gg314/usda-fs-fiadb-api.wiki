@@ -1,6 +1,6 @@
 Return stateCDs based on input latitude, longitude, and radius in miles.
 
-### API
+### GET API
 key | value | description
 --- | ----- | -----------
 `lon` | `float` | NAD83 longitude; all longitude values should be negative
