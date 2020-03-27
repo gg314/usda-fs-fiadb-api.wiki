@@ -1,7 +1,7 @@
-## Web example
+### Web example
 [A list of all species in the database.](<https://apps.fs.usda.gov/Evalidator/rest/Evalidator/refTable?colList=common_name,%20genus,%20species&tableName=REF_SPECIES&whereStr=upper(common_name)%20like%20%27%%%27&outputFormat=HTML>)
 
-## Python example
+### Python example
 ```python
 # List all unique entries with "walnut" in the common name
 walnuts = client.reftable.get(
