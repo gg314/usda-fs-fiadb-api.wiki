@@ -1,6 +1,6 @@
 refTable gives broad access to all of the FIADB tables.
 
-## GET API
+### GET API
 key | value | description
 --- | ----- | -----------
 `colList` | `str` | A comma-separated string list of columns to return
@@ -9,7 +9,7 @@ key | value | description
 
 Note: `outputFormat` is always "JSON".
 
-## Auxiliary methods
+### Auxiliary methods
 `FIADB.reftable.tables()` returns a list of all available tables, most of which are prefixed with a state abbreviation.
 
 `FIADB.reftable.columns(tableName)` returns a list of all columns in the table `tableName`.
