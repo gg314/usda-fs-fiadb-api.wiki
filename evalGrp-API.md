@@ -3,7 +3,7 @@ Identify which evaluation groups (datasets) are in the database.
 ### evalGrp Format
 `evalGrp`s seem to be identified by a FIPS (two-digit) state code followed by the year.
 
-### API
+### GET API
 key | value | description
 --- | ----- | -----------
 `schemaName` | "FS_FIADB" |
