@@ -2,6 +2,7 @@ Valid fullReport queries can be very difficult to write and parse without testin
 
 ### GET API
 key | value | description
+--- | ----- | -----------
 `reptype` | "Circle" or "State" | Either use data for an entire state or for a circular radius around (lat, lon)
 `lat`| `float` | NAD83 latitude if reptype="Circle"
 `lon`| `float` | NAD83 longitude. Note: all longitude values should be negative if reptype="Circle"
