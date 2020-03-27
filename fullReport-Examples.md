@@ -43,4 +43,4 @@ for county in acres_by_county.keys():
     except ValueError:
         pass
 ```
-The result is a dict of county FIPs codes, each pointing to a list of [trees per acre, softwoods per acre, hardwoods per acre] in each county.
+The result is a dict of county FIPS codes, each pointing to a list of [trees per acre, softwoods per acre, hardwoods per acre] in each county.
