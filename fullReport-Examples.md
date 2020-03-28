@@ -5,42 +5,62 @@
 
 ### Python examples
 ```python
-areas = client.fullreport.get(
+import csv
+import sys
+from fiadb import FIADB
+
+def toFloat(f):
+    try:
+        return float(f)
+    except:
+        return 0
+
+FIPS = "36"
+STATE_PREFIX = "ny" # ca: 6, co: 8, mt: 30, ny: 36, wi: 55
+
+client = FIADB(verbose=True)
+
+acres_per_county = client.fullreport.get(
     reptype="State",
     snum="Area of sampled land and water, in acres",
-    wc=552018,
+    wc=FIPS + "2018",
     pselected="None",
     rselected="County code and name",
     cselected="EVALID",
 )["row"]
-acres_by_county = {
-    a["content"]: int(a["column"][0]["cellValueNumerator"]) for a in areas
+
+acres = {
+    c["content"][0:5]: c["column"][0]["cellValueNumerator"]
+    for c in (acres_per_county[1:])
 }
 
-trees = client.fullreport.get(
+trees_per_county = client.fullreport.get(
     reptype="State",
     snum="Number of live trees (at least 1 inch d.b.h./d.r.c.), in trees, on forest land",
-    wc=552018,
-    pselected="None",
+    wc=FIPS + "2018",
+    pselected="Species",  # For more grouping, less descriptive names: "Species group"
     rselected="County code and name",
-    cselected="Species group - Major",
-)["row"]
+    cselected="EVALID",
+)["page"]
 
-tree_counts_by_county = {
-    t["content"]: [int(t["column"][i]["cellValueNumerator"]) for i in range(3)]
-    for t in trees
+
+data = {
+    page["content"]: {
+        col["content"][0:5]: toFloat(col["column"][0]["cellValueNumerator"])
+        for col in (page["row"][1:])
+    }
+    for page in trees_per_county
 }
 
-tree_density_by_county = {}
-for county in acres_by_county.keys():
-    try:
-        fips = int(county[2:5])
-        tree_density_by_county[fips] = [
-            int(tree_counts_by_county[county][i] / acres_by_county[county])
-            for i in range(3)
-        ]
-
-    except ValueError:
-        pass
+for page in data:
+    title = "All" if page == "Page total" else page.replace("/", " or ")
+    output_matrix = [["FIPS", "PER_COUNTY"]]
+    for county in acres:
+        try:
+            output_matrix.append([county, data[page][county] / acres[county]])
+        except KeyError:
+            output_matrix.append([county, 0])
 ```
-The result is a dict of county FIPS codes, each pointing to a list of [trees per acre, softwoods per acre, hardwoods per acre] in each county.
+The result is a list of tree species and the number per county (see `get_state_trees.py`). The results can be exported to files and plotted (for example, using `plotly`, see `plot_state_trees.py`). This method was used to generate the following collection, although the static images were compiled into a grid by hand.
+
+<img src="https://raw.githubusercontent.com/gg314/usda-fs-fiadb-api/master/docs/results/compiled_co.png" alt="" />
